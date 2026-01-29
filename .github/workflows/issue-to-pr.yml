@@ -1,0 +1,25 @@
+name: Issue to PR
+
+on:
+  issues:
+    types: [opened, labeled]
+
+jobs:
+  code-agent:
+    if: contains(github.event.issue.labels.*.name, 'auto-code')
+    runs-on: ubuntu-latest
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Run Code Agent
+        run: |
+          docker-compose run --rm code-agent \
+            code-agent run \
+              --repo ${{ github.repository }} \
+              --issue-id ${{ github.event.issue.number }}
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          YANDEX_CLOUD_API_KEY: ${{ secrets.YANDEX_CLOUD_API_KEY }}
+          YANDEX_CLOUD_FOLDER: ${{ secrets.YANDEX_CLOUD_FOLDER }}
+          YANDEX_CLOUD_MODEL: aliceai-llm/latest

@@ -1,0 +1,18 @@
+[project]
+name = "coding-agents-sdlc"
+version = "0.1.0"
+requires-python = ">=3.11"
+
+dependencies = [
+  "PyGithub",
+  "openai",
+]
+
+[project.scripts]
+code-agent = "agents.code_agent.cli:main"
+
+[tool.black]
+line-length = 88
+
+[tool.ruff]
+line-length = 88
